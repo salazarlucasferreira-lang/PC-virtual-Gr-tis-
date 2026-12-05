@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lucas OS - PC Virtual</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:linear-gradient(135deg,#123b70,#111827);height:100vh;color:white;overflow:hidden}
+.desktop{padding:25px;display:flex;gap:25px;flex-wrap:wrap}
+.app{width:85px;text-align:center;cursor:pointer}
+.app span{font-size:38px;display:block}
+.taskbar{position:absolute;bottom:0;width:100%;height:55px;background:#111827dd;display:flex;align-items:center;padding:10px;gap:15px}
+button{border:0;padding:10px 16px;border-radius:7px;cursor:pointer}
+#start{background:#2563eb;color:white}
+#clock{margin-left:auto}
+#menu{display:none;position:absolute;bottom:65px;left:10px;background:#202c40;padding:20px;border-radius:12px;width:230px}
+#window{display:none;position:absolute;top:20%;left:20%;width:60%;height:45%;background:#f1f5f9;color:#111;border-radius:10px;padding:15px}
+#window button{float:right;background:#ef4444;color:white}
+</style>
+</head>
+<body>
+<div class="desktop">
+<div class="app" onclick="openApp('Meu Computador')"><span>💻</span>Computador</div>
+<div class="app" onclick="openApp('Navegador')"><span>🌐</span>Navegador</div>
+<div class="app" onclick="openApp('Bloco de Notas')"><span>📝</span>Notas</div>
+<div class="app" onclick="openApp('Configurações')"><span>⚙️</span>Configurações</div>
+<div class="app" onclick="openApp('Lixeira')"><span>🗑️</span>Lixeira</div>
+</div>
+<div id="window"><button onclick="closeApp()">X</button><h2 id="title"></h2><p>Bem-vindo ao Lucas OS!</p><textarea placeholder="Digite aqui..." style="width:100%;height:65%"></textarea></div>
+<div id="menu"><h3>Lucas OS</h3><p>💻 Meu Computador</p><p>🌐 Navegador</p><p>⚙️ Configurações</p></div>
+<div class="taskbar"><button id="start" onclick="toggleMenu()">⊞ Iniciar</button><span>Lucas OS</span><span id="clock"></span></div>
+<script>
+function openApp(name){
+document.getElementById('title').innerText=name;
+document.getElementById('window').style.display='block';
+document.getElementById('menu').style.display='none';
+}
+function closeApp(){
+document.getElementById('window').style.display='none';
+}
+function toggleMenu(){
+let menu=document.getElementById('menu');
+menu.style.display=menu.style.display==='block'?'none':'block';
+}
+function updateClock(){
+document.getElementById('clock').innerText=new Date().toLocaleTimeString('pt-BR');
+}
+setInterval(updateClock,1000);
+updateClock();
+</script>
+</body>
+</html>
