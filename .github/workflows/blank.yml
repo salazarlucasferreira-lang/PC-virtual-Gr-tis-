@@ -1,54 +1,55 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lucas OS - PC Virtual</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lucas OS</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:linear-gradient(135deg,#123b70,#111827);height:100vh;color:white;overflow:hidden}
-.desktop{padding:25px;display:flex;gap:25px;flex-wrap:wrap}
-.app{width:85px;text-align:center;cursor:pointer}
-.app span{font-size:38px;display:block}
-.taskbar{position:absolute;bottom:0;width:100%;height:55px;background:#111827dd;display:flex;align-items:center;padding:10px;gap:15px}
-button{border:0;padding:10px 16px;border-radius:7px;cursor:pointer}
-#start{background:#2563eb;color:white}
-#clock{margin-left:auto}
-#menu{display:none;position:absolute;bottom:65px;left:10px;background:#202c40;padding:20px;border-radius:12px;width:230px}
-#window{display:none;position:absolute;top:20%;left:20%;width:60%;height:45%;background:#f1f5f9;color:#111;border-radius:10px;padding:15px}
-#window button{float:right;background:#ef4444;color:white}
+body{margin:0;font-family:Arial;background:#0878bd;color:white;height:100vh;overflow:hidden}
+.desktop{padding:20px;display:grid;grid-template-columns:80px 80px;gap:20px}
+.app{text-align:center;cursor:pointer;padding:10px}
+.app span{display:block;font-size:35px}
+.taskbar{position:absolute;bottom:0;background:#182536;width:100%;height:55px;display:flex;justify-content:center;align-items:center;gap:20px}
+button{cursor:pointer;padding:10px;border:0;border-radius:6px}
+#menu{display:none;position:absolute;bottom:65px;left:30%;background:#26364b;padding:20px;border-radius:12px}
+#win{display:none;position:absolute;top:15%;left:5%;width:90%;height:65%;background:white;color:#222;border-radius:10px}
+header{background:#dbeafe;padding:12px;display:flex;justify-content:space-between}
+#content{padding:15px}
+textarea{width:95%;height:250px}
 </style>
 </head>
 <body>
 <div class="desktop">
-<div class="app" onclick="openApp('Meu Computador')"><span>💻</span>Computador</div>
-<div class="app" onclick="openApp('Navegador')"><span>🌐</span>Navegador</div>
-<div class="app" onclick="openApp('Bloco de Notas')"><span>📝</span>Notas</div>
+<div class="app" onclick="openApp('Computador')"><span>💻</span>Computador</div>
+<div class="app" onclick="openApp('Internet')"><span>🌐</span>Internet</div>
+<div class="app" onclick="openApp('Arquivos')"><span>📁</span>Arquivos</div>
+<div class="app" onclick="openApp('Notas')"><span>📝</span>Notas</div>
+<div class="app" onclick="openApp('Calculadora')"><span>🧮</span>Calculadora</div>
 <div class="app" onclick="openApp('Configurações')"><span>⚙️</span>Configurações</div>
-<div class="app" onclick="openApp('Lixeira')"><span>🗑️</span>Lixeira</div>
 </div>
-<div id="window"><button onclick="closeApp()">X</button><h2 id="title"></h2><p>Bem-vindo ao Lucas OS!</p><textarea placeholder="Digite aqui..." style="width:100%;height:65%"></textarea></div>
-<div id="menu"><h3>Lucas OS</h3><p>💻 Meu Computador</p><p>🌐 Navegador</p><p>⚙️ Configurações</p></div>
-<div class="taskbar"><button id="start" onclick="toggleMenu()">⊞ Iniciar</button><span>Lucas OS</span><span id="clock"></span></div>
+<div id="win"><header><b id="title"></b><button onclick="closeApp()">✖</button></header><div id="content"></div></div>
+<div id="menu"><h2>Lucas OS</h2><p>💻 Computador</p><p>⚙️ Configurações</p><p>👤 Usuário</p></div>
+<div class="taskbar"><button onclick="toggleMenu()">⊞ Iniciar</button><span>Lucas OS</span><span id="clock"></span></div>
 <script>
-function openApp(name){
-document.getElementById('title').innerText=name;
-document.getElementById('window').style.display='block';
-document.getElementById('menu').style.display='none';
+function openApp(n){
+document.getElementById('title').innerText=n;
+let c=document.getElementById('content');
+let apps={
+'Computador':'💽 Disco Local C:<br>📁 Documentos<br>📁 Downloads',
+'Internet':'<input id="url" placeholder="Digite uma pesquisa"><button onclick="search()">Pesquisar</button>',
+'Arquivos':'📁 Meus arquivos<br>📁 Imagens<br>📁 Downloads',
+'Notas':'<textarea placeholder="Escreva aqui..."></textarea>',
+'Calculadora':'<input id="a" type="number"><input id="b" type="number"><button onclick="sum()">Somar</button><p id="result"></p>',
+'Configurações':'<button onclick="document.body.style.background=\'#111827\'">Modo escuro</button><button onclick="document.body.style.background=\'#0878bd\'">Modo azul</button>'
+};
+c.innerHTML=apps[n];
+document.getElementById('win').style.display='block';
 }
-function closeApp(){
-document.getElementById('window').style.display='none';
-}
-function toggleMenu(){
-let menu=document.getElementById('menu');
-menu.style.display=menu.style.display==='block'?'none':'block';
-}
-function updateClock(){
-document.getElementById('clock').innerText=new Date().toLocaleTimeString('pt-BR');
-}
-setInterval(updateClock,1000);
-updateClock();
+function closeApp(){document.getElementById('win').style.display='none'}
+function toggleMenu(){let m=document.getElementById('menu');m.style.display=m.style.display==='block'?'none':'block'}
+function search(){window.open('https://www.google.com/search?q='+encodeURIComponent(document.getElementById('url').value))}
+function sum(){document.getElementById('result').innerText=Number(a.value)+Number(b.value)}
+setInterval(()=>clock.innerText=new Date().toLocaleTimeString('pt-BR'),1000);
 </script>
 </body>
 </html>
